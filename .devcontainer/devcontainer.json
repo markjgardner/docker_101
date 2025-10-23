@@ -1,0 +1,48 @@
+{
+  "name": "Docker 101 - AKS Development",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "moby": true
+    },
+    "ghcr.io/devcontainers/features/kubectl-helm-minikube:1": {
+      "version": "1.29",
+      "helm": "3.14",
+      "minikube": "none"
+    },
+    "ghcr.io/devcontainers/features/azure-cli:1": {
+      "version": "2.57"
+    },
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-azuretools.vscode-docker",
+        "ms-kubernetes-tools.vscode-kubernetes-tools",
+        "ms-vscode.azure-account",
+        "ms-vscode.azurecli",
+        "redhat.vscode-yaml",
+        "ms-azuretools.vscode-azureresourcegroups"
+      ],
+      "settings": {
+        "files.associations": {
+          "Dockerfile*": "dockerfile",
+          "*.yaml": "yaml",
+          "*.yml": "yaml"
+        },
+        "yaml.schemas": {
+          "https://raw.githubusercontent.com/compose-spec/compose-spec/master/schema/compose-spec.json": "docker-compose*.{yml,yaml}",
+          "kubernetes": "*.k8s.yaml"
+        },
+        "docker.dockerPath": "docker"
+      }
+    }
+  },
+
+  "postCreateCommand": "az version && kubectl version --client && helm version && docker --version",
+
+  "remoteUser": "vscode"
+}
