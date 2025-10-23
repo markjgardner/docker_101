@@ -4,20 +4,17 @@
   
   "features": {
     "ghcr.io/devcontainers/features/docker-in-docker:2": {
-      "version": "latest",
       "moby": true
     },
     "ghcr.io/devcontainers/features/kubectl-helm-minikube:1": {
-      "version": "latest",
-      "helm": "latest",
+      "version": "1.29",
+      "helm": "3.14",
       "minikube": "none"
     },
     "ghcr.io/devcontainers/features/azure-cli:1": {
-      "version": "latest"
+      "version": "2.57"
     },
-    "ghcr.io/devcontainers/features/git:1": {
-      "version": "latest"
-    }
+    "ghcr.io/devcontainers/features/git:1": {}
   },
 
   "customizations": {
@@ -38,7 +35,7 @@
         },
         "yaml.schemas": {
           "https://raw.githubusercontent.com/compose-spec/compose-spec/master/schema/compose-spec.json": "docker-compose*.{yml,yaml}",
-          "https://raw.githubusercontent.com/instrumenta/kubernetes-json-schema/master/v1.18.0-standalone-strict/all.json": "*.k8s.yaml"
+          "kubernetes": "*.k8s.yaml"
         },
         "docker.dockerPath": "docker"
       }
